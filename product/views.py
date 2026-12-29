@@ -2,9 +2,14 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .models import Category, Product, Review
-from .serializers import CategorySerializer, ProductSerializer, ReviewSerializer
+from .serializers import (
+    CategorySerializer,
+    ProductReviewsSerializer,
+    ProductSerializer,
+    ReviewSerializer,
+)
 
-# --- КАТЕГОРИИ ---
+
 @api_view(["GET"])
 def category_list_api_view(request):
     categories = Category.objects.all()
@@ -23,11 +28,17 @@ def category_detail_api_view(request, id):
     data = CategorySerializer(category).data
     return Response(data=data)
 
-# --- ТОВАРЫ ---
+
 @api_view(["GET"])
 def product_list_api_view(request):
     products = Product.objects.all()
     data = ProductSerializer(products, many=True).data
+    return Response(data=data)
+
+@api_view(["GET"])
+def product_reviews_list_api_view(request):
+    products = Product.objects.all()
+    data = ProductReviewsSerializer(products, many=True).data
     return Response(data=data)
 
 @api_view(["GET"])
@@ -42,7 +53,7 @@ def product_detail_api_view(request, id):
     data = ProductSerializer(product).data
     return Response(data=data)
 
-# --- ОТЗЫВЫ ---
+
 @api_view(["GET"])
 def review_list_api_view(request):
     reviews = Review.objects.all()

@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 class Category(models.Model):
@@ -28,6 +29,11 @@ class Review(models.Model):
         related_name="reviews",
         verbose_name="Товар",
     )
+    stars = models.IntegerField(
+        default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+        verbose_name="Рейтинг (от 1 до 5)",
+    )
 
     def __str__(self) -> str:
-        return f"Отзыв на {self.product.title}: {self.text[:30]}"
+        return f"Отзыв на {self.product.title} ({self.stars}★): {self.text[:30]}"
